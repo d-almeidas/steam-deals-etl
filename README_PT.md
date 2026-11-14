@@ -75,6 +75,12 @@ steam-deals-etl/
 
 Rodar de novo no mesmo dia grava **0** linhas novas, porque as promoções de hoje já existem.
 
+## Test
+
+pip install -r requirements-dev.txt.
+
+python -m pytest -v
+
 ## Exemplo de consulta
 
 ```sql
