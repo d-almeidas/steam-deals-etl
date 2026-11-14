@@ -75,6 +75,12 @@ steam-deals-etl/
 
 Running it again on the same day writes **0** new rows, because today's deals already exist.
 
+## Test
+
+pip install -r requirements-dev.txt.
+
+python -m pytest -v
+
 ## Example query
 
 ```sql
