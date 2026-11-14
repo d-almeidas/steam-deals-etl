@@ -18,7 +18,7 @@ def transformar(dados):
         original_num = converter_valor(itens.get("original_price"))
         final_num = converter_valor(itens.get("final_price"))
 
-        if final_num < 0 or (original_num is not None and final_num > original_num):
+        if final_num is None or final_num < 0 or (original_num is not None and final_num > original_num):
             logger.warning("O valor %s não pode ser maior que seu valor original",final_num)
             continue
 

@@ -22,15 +22,15 @@ def get_with_retry(url, tentativas = 3, espera = 2, **kwargs):
             logger.warning("Tentativa %s: falha de conexão.", tentativa)
 
         except requests.exceptions.HTTPError as e:
-            if e.response.stuatus_code < 500:
+            if e.response.status_code < 500:
                 raise
-            loger.waring("Tentativa %s: Error de servidor.", tentativa)
+            logger.warning("Tentativa %s: Error de servidor.", tentativa)
 
         if tentativa < tentativas:
             logger.info("Tentando de novo em %s segundos", espera)
             time.sleep(espera)
 
-    Exception("A API nao respondeu depois de varais tentativas.")
+    raise Exception("A API nao respondeu depois de varais tentativas.")
 
 def buscar_destaques():
     params = {"cc": "br", "l": "portuguese"}
