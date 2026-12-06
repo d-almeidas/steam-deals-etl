@@ -2,25 +2,30 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_USER: steam_db
-      POSTGRES_PASSWORD: steam123
-      POSTGRES_DB: steam_deals
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     ports:
       - "5433:5432"
     volumes:
       - steam_db_dados:/var/lib/postgresql/data
       - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   etl:
     build: .
     container_name: steam_deals_etl_runner
-    restart: on-failure
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
-      DB_USER: steam_db
-      DB_PASSWORD: steam123
-      DB_NAME: steam_deals
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
       DB_HOST: db
       DB_PORT: 5432
   
